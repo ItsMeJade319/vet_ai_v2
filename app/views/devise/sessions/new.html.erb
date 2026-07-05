@@ -1,26 +1,32 @@
-<h2>Log in</h2>
+<div class="mx-auto max-w-md px-3 py-16">
+  <h1 class="text-center text-3xl font-extrabold tracking-tight text-stone-900">Log in</h1>
+  <p class="mt-2 text-center text-stone-500">Welcome back — your pets missed you.</p>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+  <div class="mt-8 rounded-3xl bg-white p-8">
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div>
+        <%= f.label :email, class: "mb-1 block text-sm font-medium text-stone-700" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email",
+              class: "w-full rounded-xl border border-stone-200 px-4 py-2.5 text-stone-900 focus:border-[#3d9078] focus:outline-none focus:ring-2 focus:ring-[#3d9078]/30" %>
+      </div>
+
+      <div class="mt-5">
+        <%= f.label :password, class: "mb-1 block text-sm font-medium text-stone-700" %>
+        <%= f.password_field :password, autocomplete: "current-password",
+              class: "w-full rounded-xl border border-stone-200 px-4 py-2.5 text-stone-900 focus:border-[#3d9078] focus:outline-none focus:ring-2 focus:ring-[#3d9078]/30" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="mt-5 flex items-center gap-2">
+          <%= f.check_box :remember_me, class: "h-4 w-4 accent-[#3d9078]" %>
+          <%= f.label :remember_me, class: "text-sm text-stone-600" %>
+        </div>
+      <% end %>
+
+      <%= f.submit "Log in",
+            class: "mt-7 w-full cursor-pointer rounded-full bg-[#3d9078] py-3 font-semibold text-white hover:bg-[#337a65]" %>
+    <% end %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
-    </div>
-  <% end %>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+  <%= render "devise/shared/links" %>
+</div>

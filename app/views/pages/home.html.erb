@@ -1,4 +1,86 @@
-<div>
-  <h1 class="font-bold text-4xl">Pages#home</h1>
-  <p>Find me in app/views/pages/home.html.erb</p>
-</div>
+<%# Hero %>
+<section>
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-3 pb-24 pt-8 md:grid-cols-2">
+    <div>
+      <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-stone-900 sm:text-5xl">
+        Is my pet okay? Get an answer in seconds.
+      </h1>
+      <p class="mt-6 max-w-md leading-relaxed text-stone-500">
+        Chat with a vet-trained AI any hour of the day.
+        Describe the symptoms, get calm, clear guidance,
+        and know exactly when it's time to see a vet.
+      </p>
+      <%= link_to "Start now!", new_user_registration_path,
+            class: "mt-8 inline-block rounded-full bg-[#3d9078] px-7 py-3 font-semibold text-white hover:bg-[#337a65]" %>
+    </div>
+
+    <div class="flex h-105 items-center justify-center rounded-3xl text-sm tracking-widest text-stone-400"
+         style="background: repeating-linear-gradient(45deg, #e8e0cd 0 26px, #dfd6c0 26px 52px);">
+      Photo
+    </div>
+  </div>
+</section>
+
+<%# Features %>
+<section class="bg-white">
+  <div class="mx-auto max-w-6xl px-3 py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+      Everything you need<br>between vet visits
+    </h2>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl bg-[#f6f1e6] p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-xl">💬</span>
+        <h3 class="mt-5 font-bold text-stone-900">24/7 AI vet chat</h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+          Ask anything, any time. Trained on veterinary guidance and always calm under pressure.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#f6f1e6] p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-xl">🩺</span>
+        <h3 class="mt-5 font-bold text-stone-900">Symptom checker</h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+          Answer a few questions and get a clear urgency level: watch at home, book soon, or go now.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#f6f1e6] p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-xl">📋</span>
+        <h3 class="mt-5 font-bold text-stone-900">Health records</h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+          Keep weight, vaccines, meds and past chats in one place — for every pet in the family.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Companions %>
+<section>
+  <div class="mx-auto max-w-6xl px-3 py-16 text-center">
+    <h2 class="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
+      Care for every companion
+    </h2>
+    <div class="mt-8 flex flex-wrap justify-center gap-3 ">
+      <span class="rounded-full bg-white px-6 py-3 text-base text-stone-700">🐕 dogs</span>
+      <span class="rounded-full bg-white px-6 py-3 text-base text-stone-700">🐈 cats</span>
+      <span class="rounded-full bg-white px-6 py-3 text-base text-stone-700">🐦 birds</span>
+      <span class="rounded-full bg-white px-6 py-3 text-base text-stone-700">🦎 reptiles</span>
+      <span class="rounded-full bg-white px-6 py-3 text-base text-stone-700">🐠 fish &amp; exotics</span>
+    </div>
+  </div>
+</section>
+
+<%# Bottom CTA %>
+<section>
+  <div class="mx-auto max-w-6xl px-3 pb-16">
+    <div class="flex flex-col items-start gap-6 rounded-3xl bg-[#3d9078] px-10 py-12 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        Peace of mind for your pet,<br>tonight.
+      </h2>
+      <%= link_to "register now!", new_user_registration_path,
+            class: "shrink-0 rounded-full bg-white px-7 py-3 font-semibold text-[#3d9078] hover:bg-[#f6f1e6]" %>
+    </div>
+  </div>
+</section>

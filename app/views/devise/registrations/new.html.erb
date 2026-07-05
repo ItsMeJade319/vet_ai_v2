@@ -1,34 +1,42 @@
-<h2>Sign up</h2>
+<div class="mx-auto max-w-md px-3 py-16">
+  <h1 class="text-center text-3xl font-extrabold tracking-tight text-stone-900">Sign up</h1>
+  <p class="mt-2 text-center text-stone-500">Peace of mind for your pet starts here.</p>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+  <div class="mt-8 rounded-3xl bg-white p-8">
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <p><%= f.label :username %></p>
-    <p><%= f.text_field :username, autofocus: true, autocomplete: "username" %></p>
-  </div>
+      <div>
+        <%= f.label :username, class: "mb-1 block text-sm font-medium text-stone-700" %>
+        <%= f.text_field :username, autofocus: true, autocomplete: "username",
+              class: "w-full rounded-xl border border-stone-200 px-4 py-2.5 text-stone-900 focus:border-[#3d9078] focus:outline-none focus:ring-2 focus:ring-[#3d9078]/30" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autocomplete: "email" %></p>
-  </div>
+      <div class="mt-5">
+        <%= f.label :email, class: "mb-1 block text-sm font-medium text-stone-700" %>
+        <%= f.email_field :email, autocomplete: "email",
+              class: "w-full rounded-xl border border-stone-200 px-4 py-2.5 text-stone-900 focus:border-[#3d9078] focus:outline-none focus:ring-2 focus:ring-[#3d9078]/30" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <div class="mt-5">
+        <%= f.label :password, class: "mb-1 block text-sm font-medium text-stone-700" %>
+        <%= f.password_field :password, autocomplete: "new-password",
+              class: "w-full rounded-xl border border-stone-200 px-4 py-2.5 text-stone-900 focus:border-[#3d9078] focus:outline-none focus:ring-2 focus:ring-[#3d9078]/30" %>
+        <% if @minimum_password_length %>
+          <p class="mt-1 text-xs text-stone-400"><%= @minimum_password_length %> characters minimum</p>
+        <% end %>
+      </div>
+
+      <div class="mt-5">
+        <%= f.label :password_confirmation, class: "mb-1 block text-sm font-medium text-stone-700" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password",
+              class: "w-full rounded-xl border border-stone-200 px-4 py-2.5 text-stone-900 focus:border-[#3d9078] focus:outline-none focus:ring-2 focus:ring-[#3d9078]/30" %>
+      </div>
+
+      <%= f.submit "Sign up",
+            class: "mt-7 w-full cursor-pointer rounded-full bg-[#3d9078] py-3 font-semibold text-white hover:bg-[#337a65]" %>
     <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+  <%= render "devise/shared/links" %>
+</div>
