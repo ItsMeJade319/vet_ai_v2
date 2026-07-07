@@ -1,17 +1,19 @@
 <header class="sticky top-0 z-50 bg-[#f3eee3]">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-3 py-6">
     <%= link_to root_path, class: "flex items-center gap-2" do %>
-      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3d9078] text-lg text-[#f3eee3]">◕</span>
+      <%= image_tag "/favicon.svg", alt: "", class: "h-9 w-9" %>
       <span class="text-xl font-extrabold tracking-tight text-stone-900">Petwise</span>
     <% end %>
 
     <div class="flex items-center gap-6 text-sm text-stone-600">
-      <%= link_to "My pets", pets_path, class: "hover:text-stone-900" %>
       <% if user_signed_in? %>
         <%= button_to "log out", destroy_user_session_path, method: :delete,
               form: { data: { turbo_confirm: "Log out of Petwise?" } },
-              class: "rounded-full bg-[#3d9078] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#337a65]" %>
+              class: "cursor-pointer rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm font-semibold text-stone-900 hover:bg-stone-50" %>
+        <%= link_to "My pets", pets_path,
+              class: "rounded-full bg-[#3d9078] px-5 py-2.5 font-semibold text-white hover:bg-[#337a65]" %>
       <% else %>
+        <%= link_to "My pets", pets_path, class: "hover:text-stone-900" %>
         <%= link_to "log in", new_user_session_path, class: "hover:text-stone-900" %>
         <%= link_to "sign up", new_user_registration_path,
               class: "rounded-full bg-[#3d9078] px-5 py-2.5 font-semibold text-white hover:bg-[#337a65]" %>

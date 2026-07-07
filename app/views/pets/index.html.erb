@@ -1,7 +1,28 @@
-<%= link_to "new pet", new_pet_path %>
+<div class="mx-auto max-w-6xl px-3 py-10">
+  <div class="flex items-center justify-between">
+    <h1 class="text-4xl font-extrabold tracking-tight text-stone-900 sm:text-5xl">My pets</h1>
+    <%= link_to "+ new pet", new_pet_path,
+          class: "text-lg font-semibold text-stone-900 underline underline-offset-4 hover:text-[#3d9078]" %>
+  </div>
 
-<ul>
-  <% @pets.each do |pet| %>
-    <li><%= link_to pet.name, pet_path(pet) %></li>
+  <% if @pets.any? %>
+    <div class="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+      <% @pets.each do |pet| %>
+        <%= link_to pet_path(pet), class: "block rounded-3xl bg-white p-4 shadow-sm transition hover:shadow-md" do %>
+          <div class="flex aspect-square items-center justify-center rounded-2xl bg-[repeating-linear-gradient(135deg,#e8e0cf_0px,#e8e0cf_14px,#ded4c0_14px,#ded4c0_28px)]">
+            <span class="font-mono text-xs tracking-widest text-stone-500/80">pet photo</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between px-1 pb-1">
+            <span class="truncate text-lg font-bold text-stone-900"><%= pet.name %></span>
+            <span class="shrink-0 text-xl leading-none text-stone-400">&ctdot;</span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="mt-8 rounded-3xl bg-white px-8 py-16 text-center">
+      <p class="text-lg font-bold text-stone-900">No pets yet</p>
+      <p class="mt-1 text-sm text-stone-500">Add your first pet and start their health record.</p>
+    </div>
   <% end %>
-</ul>
+</div>

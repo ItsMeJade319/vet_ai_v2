@@ -18,7 +18,7 @@
 
       <% if devise_mapping.rememberable? %>
         <div class="mt-5 flex items-center gap-2">
-          <%= f.check_box :remember_me, class: "h-4 w-4 accent-[#3d9078]" %>
+          <%= f.check_box :remember_me, checked: true, class: "h-4 w-4 accent-[#3d9078]" %>
           <%= f.label :remember_me, class: "text-sm text-stone-600" %>
         </div>
       <% end %>
